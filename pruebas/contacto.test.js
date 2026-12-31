@@ -22,6 +22,12 @@ test('lo que está mal escrito no llega a guardarse', async () => {
     assert.deepEqual(await envia(malo), { que: 'datos', guardados: [] });
 });
 
+test('un correo enorme se rechaza sin trabar el servidor', async () => {
+  const empieza = performance.now();
+  assert.equal((await envia({ correo: `a@${'.'.repeat(60_000)}@` })).que, 'datos');
+  assert.ok(performance.now() - empieza < 500, 'el largo se revisa antes que la forma');
+});
+
 test('si no se pudo guardar, la persona se entera', async () => {
   for (const falla of ['espera', 'sin-conexion']) assert.equal((await envia({}, true, falla)).que, falla);
 });

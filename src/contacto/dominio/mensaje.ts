@@ -15,5 +15,6 @@ export type Mensaje = { motivo: string; correo: string; mensaje: string }
 
 export const esMotivo = (motivo: string) => Object.hasOwn(MOTIVOS, motivo)
 
+// El largo va antes que la forma: con un correo enorme, revisar la forma trabaría el servidor.
 export const esValido = ({ motivo, correo, mensaje }: Mensaje) =>
-  esMotivo(motivo) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo) && correo.length <= LARGO.correo && mensaje.length <= LARGO.mensaje
+  esMotivo(motivo) && correo.length <= LARGO.correo && mensaje.length <= LARGO.mensaje && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)
